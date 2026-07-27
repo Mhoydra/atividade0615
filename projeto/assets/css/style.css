@@ -1,0 +1,114 @@
+/* Portal VerdeViva - CSS de desenvolvimento legível
+   Aula 6: este arquivo deve continuar legível para manutenção.
+   A versão otimizada será criada separadamente como style.min.css. */
+:root {
+  --cor-fundo: #071018;
+  --cor-painel: #0f172a;
+  --cor-texto: #f8fafc;
+  --cor-suave: #cbd5e1;
+  --cor-verde: #34d399;
+  --cor-azul: #38bdf8;
+  --cor-erro: #fb7185;
+  --espaco: 1rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+a { color: var(--cor-verde); }
+img { max-width: 100%; height: auto; display: block; }
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 1rem;
+  background: rgba(7, 16, 24, 0.96);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.marca { font-weight: 700; text-decoration: none; font-size: 1.25rem; }
+.botao-menu, .botao {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(135deg, var(--cor-verde), var(--cor-azul));
+  color: #06111a;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.menu-lista {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: none;
+  gap: 0.75rem;
+}
+.menu-lista.menu-aberto { display: grid; }
+.menu-lista a { text-decoration: none; font-weight: 700; }
+
+.hero {
+  padding: 1rem;
+  background: radial-gradient(circle at top left, rgba(52,211,153,.2), transparent 45%);
+}
+.hero-imagem { border-radius: 1.2rem; margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(2rem, 10vw, 4.5rem); line-height: 1; margin: 0 0 1rem; }
+.secao { padding: 2rem 1rem; }
+.secao h2::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: .25rem;
+  border-radius: 999px;
+  background: var(--cor-verde);
+  margin-bottom: .75rem;
+}
+.lista-cards { display: grid; gap: 1rem; }
+.card {
+  background: var(--cor-painel);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 1rem;
+  padding: 1rem;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+.card img { border-radius: .75rem; margin-bottom: .75rem; }
+.card:hover, .card:focus-within { transform: translateY(-3px); border-color: var(--cor-verde); }
+.card.toque-ativo { transform: scale(.98); }
+.campo { margin-bottom: 1rem; }
+label { display: block; margin-bottom: .35rem; font-weight: 700; }
+input, textarea {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: .75rem;
+  padding: .85rem;
+  background: #0b1220;
+  color: var(--cor-texto);
+}
+input:focus, textarea:focus, a:focus, button:focus {
+  outline: 3px solid var(--cor-azul);
+  outline-offset: 3px;
+}
+.campo-invalido { border-color: var(--cor-erro); }
+.erro-campo { color: var(--cor-erro); min-height: 1.2rem; display: block; }
+.mensagem-formulario { font-weight: 700; }
+.rodape { padding: 1rem; border-top: 1px solid rgba(255,255,255,.1); color: var(--cor-suave); }
+@keyframes entrada-suave { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.card { animation: entrada-suave 400ms ease both; }
+
+@media (min-width: 768px) {
+  .cabecalho { display: flex; align-items: center; justify-content: space-between; }
+  .botao-menu { display: none; }
+  .menu-lista { display: flex; margin: 0; flex-wrap: wrap; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; padding: 3rem; }
+  .lista-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .noticias { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+}
+
+/* TODO A3/A4: após minificar, mantenha este arquivo como versão de desenvolvimento. */

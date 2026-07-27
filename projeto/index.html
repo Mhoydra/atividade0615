@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal institucional mobile-first da VerdeViva com oficinas, serviços ambientais, notícias e contato.">
+  <title>Portal VerdeViva | Educação ambiental e ações comunitárias</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <a class="marca" href="#inicio">VerdeViva</a>
+    <button class="botao-menu" type="button" aria-controls="menu-principal" aria-expanded="false">Abrir menu</button>
+    <nav id="menu-principal" class="menu" aria-label="Navegação principal">
+      <ul class="menu-lista">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#noticias">Notícias</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <img class="hero-imagem" src="assets/img/hero-verdeviva.jpg" alt="Ilustração do Portal VerdeViva com natureza e tecnologia">
+      <div class="hero-conteudo">
+        <h1 id="titulo-principal">Portal VerdeViva</h1>
+        <p>Educação ambiental, ações comunitárias e soluções simples para uma cidade mais sustentável.</p>
+        <a class="botao" href="#contato">Entrar em contato com a VerdeViva</a>
+      </div>
+    </section>
+
+    <section id="sobre" class="secao" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">Sobre a organização</h2>
+      <p>A VerdeViva é uma iniciativa local que conecta moradores, escolas e pequenos negócios em práticas ambientais acessíveis.</p>
+    </section>
+
+    <section id="servicos" class="secao" aria-labelledby="titulo-servicos">
+      <h2 id="titulo-servicos">Serviços e ações</h2>
+      <div class="lista-cards">
+        <article class="card card-interativo">
+          <img src="assets/img/oficina-ambiental.jpg" alt="Ilustração de oficina ambiental promovida pela VerdeViva">
+          <h3>Oficinas ambientais</h3>
+          <p>Encontros práticos sobre reciclagem, compostagem e cuidado com espaços coletivos.</p>
+        </article>
+        <article class="card card-interativo">
+          <img src="assets/img/mutirao-coleta.jpg" alt="Ilustração de mutirão comunitário de coleta seletiva">
+          <h3>Mutirões de coleta</h3>
+          <p>Organização de ações comunitárias para coleta seletiva e limpeza de áreas verdes.</p>
+        </article>
+        <article class="card card-interativo">
+          <img src="assets/img/icone-folha.png" alt="Ícone de folha representando consultoria ambiental simples">
+          <h3>Consultoria simples</h3>
+          <p>Orientações para escolas e pequenos negócios reduzirem desperdício e melhorarem descarte.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="noticias" class="secao" aria-labelledby="titulo-noticias">
+      <h2 id="titulo-noticias">Notícias e conteúdos</h2>
+      <div class="lista-cards noticias">
+        <article class="card card-interativo">
+          <!-- TODO A6: avaliar se esta imagem pode receber carregamento sob demanda com loading="lazy". -->
+          <img src="assets/img/blog-compostagem.jpg" alt="Ilustração sobre compostagem doméstica">
+          <h3>Guia rápido de compostagem doméstica</h3>
+          <p>Veja cuidados iniciais para transformar resíduos orgânicos em adubo.</p>
+          <a href="#contato">Pedir orientação sobre compostagem</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contato" class="secao" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Contato</h2>
+      <form class="formulario" novalidate>
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text">
+          <small id="erro-nome" class="erro-campo" aria-live="polite"></small>
+        </div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email">
+          <small id="erro-email" class="erro-campo" aria-live="polite"></small>
+        </div>
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+          <small id="erro-mensagem" class="erro-campo" aria-live="polite"></small>
+        </div>
+        <button class="botao" type="submit">Enviar mensagem para a VerdeViva</button>
+        <p id="mensagem-formulario" class="mensagem-formulario" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Portal VerdeViva — projeto didático mobile-first.</p>
+  </footer>
+
+  <script src="assets/js/biblioteca-mobile-simples.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Minificador simples</title>
+<style>body{font-family:Arial,sans-serif;margin:2rem;line-height:1.5}textarea{width:100%;height:220px}button{padding:.8rem 1rem;margin:.5rem 0}</style></head>
+<body><h1>Minificador simples para aula</h1><p>Cole CSS ou JavaScript no primeiro campo. O resultado aparece no segundo. Use apenas para prática didática.</p>
+<textarea id="entrada" placeholder="Cole aqui o CSS ou JavaScript"></textarea><br><button id="minificar">Minificar texto</button><textarea id="saida" placeholder="Resultado minificado"></textarea>
+<script>document.querySelector('#minificar').addEventListener('click',function(){let t=document.querySelector('#entrada').value;t=t.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').replace(/\s*([{}:;,()=+<>])\s*/g,'$1').replace(/;}+/g,'}').trim();document.querySelector('#saida').value=t;});</script></body></html>
